@@ -8,6 +8,8 @@ import AllCampaign from "../components/AllCampaign";
 import AddCampaign from "../components/AddCampaign";
 import MyCampaign from "../components/MyCampaign";
 import MyDonation from "../components/MyDonation";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -33,6 +35,15 @@ const router = createBrowserRouter([
                 path: '/my-donation',
                 element:<MyDonation/>
             },
+            {
+                path: '/user-login',
+                element:<Login/>
+            },
+            {
+                path: '/register',
+                element:<Register/>
+            },
+
         ]
     },
 ]);
