@@ -7,7 +7,10 @@ const MainLayouts = () => {
     return (
         <div>
             <Navbar/>
-            <Outlet/>
+            <div className="container mx-auto min-h-[calc(100vh-370px)]">
+                
+                <Outlet></Outlet>
+            </div>
             <Footer></Footer>
         </div>
     );

@@ -10,6 +10,7 @@ import MyCampaign from "../components/MyCampaign";
 import MyDonation from "../components/MyDonation";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
+import NotFound from "../pages/NotFound";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -20,19 +21,19 @@ const router = createBrowserRouter([
                 element: <Home/>
             },
             {
-                path: '/all-campaign',
+                path: '/campaigns',
                 element: <AllCampaign/>
             },
             {
-                path: '/add-campaign',
+                path: '/addCampaign',
                 element: <AddCampaign/>
             },
             {
-                path: '/my-campaign',
+                path: '/myCampaign',
                 element:<MyCampaign/>
             },
             {
-                path: '/my-donation',
+                path: '/myDonations',
                 element:<MyDonation/>
             },
             {
@@ -42,6 +43,10 @@ const router = createBrowserRouter([
             {
                 path: '/register',
                 element:<Register/>
+            },
+            {
+                path: '*',
+                element:<NotFound/>
             },
 
         ]

@@ -8,16 +8,16 @@ const Navbar = () => {
                 <NavLink to="/" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>Home</NavLink>
             </li>
             <li>
-                <NavLink to="/all-campaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>All Campaign</NavLink>
+                <NavLink to="/campaigns" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>All Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/add-campaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>Add New Campaign</NavLink>
+                <NavLink to="/addCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>Add New Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/my-campaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Campaign</NavLink>
+                <NavLink to="/myCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/my-donation" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Donation</NavLink>
+                <NavLink to="/myDonations" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Donation</NavLink>
             </li>
         </div>
 

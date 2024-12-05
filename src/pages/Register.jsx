@@ -1,25 +1,56 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../providers/AuthProviders";
+
 
 
 
 
 const Register = () => {
+
+  const { creatUser, loginWithGoogle } = useContext(AuthContext)
+
+  const handleRegister = e => {
+
+    e.preventDefault();
+    const name = e.target.name.value;
+    const photoUrl = e.target.photoUrl.value;
+    const email = (e.target.email.value);
+    const password = e.target.password.value;
+    console.log(name, photoUrl, email, password);
+
+    creatUser(email, password)
+      .then(result => {
+        console.log(result.user);
+      })
+      .catch(error => {
+        console.log(error.message);
+      })
+  }
+
+  // handle google login
+
+  const handleGoogleLogin = () => {
+    loginWithGoogle()
+      .then(result => {
+        console.log(result.user);
+      })
+      .catch(error => {
+        console.log(error.message);
+      })
+  }
+
   return (
     <div className="flex flex-col justify-center my-8 shadow-lg rounded-lg p-8 max-w-md mx-auto">
       <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Register</h2>
-      <form className="space-y-4">
+      <form onSubmit={handleRegister} className="space-y-4">
 
         {/* Name Field */}
         <div>
           <label htmlFor="name" className="block text-gray-700">
             Name
           </label>
-          <input
-            type="text"
-            id="name"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter your name"
-          />
+          <input type="text" id="name" name="name" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your name" />
         </div>
 
         {/* Email Field */}
@@ -27,12 +58,7 @@ const Register = () => {
           <label htmlFor="email" className="block text-gray-700">
             Email
           </label>
-          <input
-            type="email"
-            id="email"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter your email"
-          />
+          <input type="email" id="email" name="email" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your email" />
         </div>
 
         {/* Photo URL Field */}
@@ -40,12 +66,7 @@ const Register = () => {
           <label htmlFor="photoURL" className="block text-gray-700">
             Photo URL
           </label>
-          <input
-            type="url"
-            id="photoURL"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter your photo URL"
-          />
+          <input type="text" id="photoURL" name="photoUrl" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your photo URL" />
         </div>
 
         {/* Password Field */}
@@ -53,24 +74,20 @@ const Register = () => {
           <label htmlFor="password" className="block text-gray-700">
             Password
           </label>
-          <input
-            type="password"
-            id="password"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Enter your password"
-          />
+          <input type="password" id="password" name="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your password" />
         </div>
 
         {/* Submit Button */}
 
-        <button
-          type="button"
-          className="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300"
-        >
+        <button className="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300" >
           Register
         </button>
 
-        {/* Login Redirect */}
+        {/* handle Google Login */}
+
+        <div className="flex justify-center mt-4">
+          <button onClick={handleGoogleLogin} className=" bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 btn-wide">Login with Google</button>
+        </div>
         <p className="text-gray-600 mt-4 text-center">
           Already have an account?{" "}
           <Link to='/user-login'><span className="text-blue-700 font-bold text-base hover:underline cursor-pointer">
