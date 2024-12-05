@@ -1,14 +1,15 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
-
+import { FaEye, FaEyeSlash, } from "react-icons/fa";
 
 
 
 
 const Register = () => {
 
-  const { creatUser, loginWithGoogle } = useContext(AuthContext)
+  const { creatUser, loginWithGoogle } = useContext(AuthContext);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleRegister = e => {
 
@@ -18,6 +19,14 @@ const Register = () => {
     const email = (e.target.email.value);
     const password = e.target.password.value;
     console.log(name, photoUrl, email, password);
+
+    //password validation
+    const regex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
+    if (!regex.test(password)) {
+      console.log("Password must have at least 6 characters, including at least one uppercase and one lowercase letter.");
+      return;
+    };
 
     creatUser(email, password)
       .then(result => {
@@ -70,15 +79,19 @@ const Register = () => {
         </div>
 
         {/* Password Field */}
-        <div>
+        <div className="relative">
           <label htmlFor="password" className="block text-gray-700">
             Password
           </label>
-          <input type="password" id="password" name="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your password" />
+          <input type={showPassword ? 'text' : 'password'} id="password" name="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter your password" />
+          <a onClick={() => setShowPassword(!showPassword)} className="btn btn-xs absolute right-4 bottom-2">
+          {
+            showPassword ? <FaEyeSlash></FaEyeSlash> : <FaEye></FaEye>
+          }
+        </a>
         </div>
 
         {/* Submit Button */}
-
         <button className="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300" >
           Register
         </button>

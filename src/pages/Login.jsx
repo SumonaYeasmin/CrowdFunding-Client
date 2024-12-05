@@ -2,9 +2,10 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
 
+
 const Login = () => {
 
-    const { loginUser,loginWithGoogle } = useContext(AuthContext)
+    const { loginUser, loginWithGoogle } = useContext(AuthContext)
 
 
     const handleLogin = e => {
@@ -23,14 +24,14 @@ const Login = () => {
 
     // handle google login
 
-    const handleGoogleLogin =()=>{
+    const handleGoogleLogin = () => {
         loginWithGoogle()
-        .then(result =>{
-            console.log(result.user);
-        })
-        .catch(error =>{
-            console.log(error.message);
-        })
+            .then(result => {
+                console.log(result.user);
+            })
+            .catch(error => {
+                console.log(error.message);
+            })
     }
 
     return (
@@ -47,8 +48,7 @@ const Login = () => {
                 {/* Password Field  */}
                 <div>
                     <label htmlFor="password" className="block text-gray-700">Password</label>
-                    <input type="password" name="password" id="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Enter your password"
-                    />
+                    <input type="password" name="password" id="password" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" placeholder="Enter your password" />
                     <label className="label">
                         <p className="label-text-alt link link-hover text-sm text-purple-600 hover:underline">Forgot password?</p>
                     </label>
