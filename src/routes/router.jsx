@@ -22,7 +22,8 @@ const router = createBrowserRouter([
             },
             {
                 path: '/campaigns',
-                element: <AllCampaign/>
+                element: <AllCampaign/>,
+                loader: ()=>fetch('http://localhost:4000/allCampaings')
             },
             {
                 path: '/addCampaign',
