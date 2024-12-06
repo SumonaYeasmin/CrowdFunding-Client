@@ -12,6 +12,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import NotFound from "../pages/NotFound";
 import CampaignDetails from "../pages/CampaignDetails";
+import Slider from "../pages/Slider";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
                 path: '/',
                 element: <Home/>
             },
+            // {
+            //     path: '/slider',
+            //     element:<Slider/>
+            // },
             {
                 path: '/campaigns',
                 element: <AllCampaign/>,
@@ -46,6 +51,7 @@ const router = createBrowserRouter([
                 path: '/register',
                 element:<Register/>
             },
+           
             {
                 path: '/campaign/:id',
                 element:<CampaignDetails/>,

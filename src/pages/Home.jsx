@@ -1,9 +1,12 @@
 
-
+import JoinCommunity from "../components/JoinCommunity";
+import Slider from "../pages/Slider";
+import VolunteerSection from "./VolunteerSection";
 const Home = () => {
     return (
         <div>
-            Home
+             <Slider></Slider>
+             <JoinCommunity/>
         </div>
     );
 };

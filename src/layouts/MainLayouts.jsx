@@ -3,12 +3,13 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 
+
 const MainLayouts = () => {
     return (
         <div>
             <Navbar/>
             <div className="container mx-auto min-h-[calc(100vh-370px)]">
-                
+               
                 <Outlet></Outlet>
             </div>
             <Footer></Footer>
