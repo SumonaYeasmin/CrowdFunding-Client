@@ -1,10 +1,11 @@
-import { useLoaderData } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
 import MyCampaign from "./MyCampaign";
-// import { useEffect, useState } from "react";
+
 
 
 const AllCampaign = () => {
     const campaigns = useLoaderData();
+   
 
     return (
         <div className="my-12">
@@ -23,7 +24,7 @@ const AllCampaign = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {/* row 1 */}
+                      
                        {
                          campaigns.map((campaign, index)=> <tr key={campaign._id}>
                             <th>{index +1}</th>
@@ -31,14 +32,12 @@ const AllCampaign = () => {
                             <td>{campaign.campaignType}</td>
                             <td>{campaign.amount}</td>
                             <td>{campaign.deadline}</td>
+                            <td>
+                                <Link to={`/campaign/${campaign._id}`} className="btn btn-sm btn-primary">See More</Link> 
+                            </td>
                         </tr>)
                        }
-                        {/* <tr>
-                            <th>1</th>
-                            <td>Cy Ganderton</td>
-                            <td>Quality Control Specialist</td>
-                            <td>Blue</td>
-                        </tr> */}
+                       
                     </tbody>
                 </table>
             </div>

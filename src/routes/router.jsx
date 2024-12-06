@@ -11,6 +11,7 @@ import MyDonation from "../components/MyDonation";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import NotFound from "../pages/NotFound";
+import CampaignDetails from "../pages/CampaignDetails";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -44,6 +45,11 @@ const router = createBrowserRouter([
             {
                 path: '/register',
                 element:<Register/>
+            },
+            {
+                path: '/campaign/:id',
+                element:<CampaignDetails/>,
+                loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
             },
             {
                 path: '*',
