@@ -1,12 +1,17 @@
 
+import AboutUs from "../components/AboutUs";
+import Help from "../components/Help";
 import JoinCommunity from "../components/JoinCommunity";
 import Slider from "../pages/Slider";
-import VolunteerSection from "./VolunteerSection";
+
 const Home = () => {
     return (
         <div>
              <Slider></Slider>
+             <AboutUs/>
              <JoinCommunity/>
+             <Help/>
+             
         </div>
     );
 };
