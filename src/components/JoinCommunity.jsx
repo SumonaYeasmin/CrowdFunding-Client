@@ -2,7 +2,7 @@
 
 const JoinCommunity = () => {
     return (
-        <div className="bg-gradient-to-r from-purple-400 to-indigo-500 py-12 px-4 sm:px-6 lg:px-8 text-white">
+        <div className="bg-gradient-to-r from-purple-400 to-indigo-500 py-12 px-4 md:px-6 lg:px-8 text-white">
             <div className="max-w-4xl mx-auto text-center">
                 <h2 className="text-4xl font-bold">Join Our Community</h2>
                 <p className="mt-4 text-lg">

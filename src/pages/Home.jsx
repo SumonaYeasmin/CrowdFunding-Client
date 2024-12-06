@@ -6,12 +6,11 @@ import Slider from "../pages/Slider";
 
 const Home = () => {
     return (
-        <div>
+        <div className="container mx-auto">
              <Slider></Slider>
              <AboutUs/>
              <JoinCommunity/>
              <Help/>
-             
         </div>
     );
 };

@@ -1,7 +1,13 @@
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { AuthContext } from "../providers/AuthProviders";
 
 
 const Navbar = () => {
+
+    const { user } = useContext(AuthContext);
+    console.log(user);
+
     const links = (
         <div className="lg:flex gap-4 lg:gap-0 xl:gap-4">
             <li>
@@ -55,8 +61,23 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="navbar-end gap-3">
-                <NavLink to="/user-login" className="text-sm md:text-lg btn px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 hover:from-purple-600 hover:to-indigo-600 rounded-lg hover:text-white transform transition duration-300 font-semibold">Login</NavLink>
-                    <a className="btn">Register</a>
+                    {
+                        user ?
+                            <div className="flex items-center gap-5">
+                                <div className="relative group">
+                                    <img className="rounded-full w-14 h-14 border-2 border-teal-600 shadow-md transition-transform transform hover:scale-110" src={user?.photoURL || 'https://img.icons8.com/?size=48&id=z-JBA_KtSkxG&format=png'} alt="" />
+                                    <div className="absolute left-0 top-full mt-2 px-4 py-2 bg-gray-800 text-white text-sm rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 whitespace-nowrap ">
+                                        {user?.displayName || 'Anonymous User'}
+                                    </div>
+                                </div>
+                                <button className="btn">Log Out</button>
+                            </div>
+                            :
+                            <>
+                                <NavLink to="/user-login" className="text-sm md:text-lg btn px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 hover:from-purple-600 hover:to-indigo-600 rounded-lg hover:text-white transform transition duration-300 font-semibold">Login</NavLink>
+                                <NavLink to="/user-register" className="text-sm md:text-lg btn px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 hover:from-purple-600 hover:to-indigo-600 rounded-lg hover:text-white transform transition duration-300 font-semibold">Register</NavLink>
+                            </>
+                    }
                 </div>
             </div>
         </div>

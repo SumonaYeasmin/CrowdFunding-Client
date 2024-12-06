@@ -22,10 +22,7 @@ const router = createBrowserRouter([
                 path: '/',
                 element: <Home/>
             },
-            // {
-            //     path: '/slider',
-            //     element:<Slider/>
-            // },
+           
             {
                 path: '/campaigns',
                 element: <AllCampaign/>,

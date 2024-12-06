@@ -8,7 +8,7 @@ const CampaignDetails = () => {
 
             <div className="p-4 md:p-6 lg:p-8 bg-white shadow-md rounded-lg">
                 <img
-                    src={campaign.image}
+                    src={campaign.imgUrl}
                     alt={campaign.title}
                     className="w-full h-52 md:h-64 lg:h-80 object-cover rounded-lg mb-4"
                 />
@@ -31,6 +31,9 @@ const CampaignDetails = () => {
                 <p className="text-sm md:text-base lg:text-lg">
                     <strong>Created by:</strong> {campaign.name} ({campaign.email})
                 </p>
+                <div className="text-center">
+                    <button className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Donate</button>
+                </div>
             </div>
         </div>
     );

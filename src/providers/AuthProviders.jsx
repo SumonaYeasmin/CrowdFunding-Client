@@ -1,12 +1,13 @@
-import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
-import { createContext, useState } from "react";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase/firebase.config";
 
 
 
 export const AuthContext = createContext(null)
 const AuthProviders = ({children}) => {
-    const [user, setUser] = useState(true);
+    const [user, setUser] = useState(null);
+    // console.log(user);
     const [loading, setLoading] = useState(true);
 
     // Creat a new user or Registration
@@ -26,11 +27,26 @@ const AuthProviders = ({children}) => {
         setLoading(true);
         return signInWithPopup(auth, provider)
     }
+  
+
+    useEffect(()=>{
+        const unSubscribe = onAuthStateChanged(auth, currentUser =>{
+          setUser(currentUser) 
+          setLoading(false);
+        })
+        return()=>{
+            unSubscribe()
+        }
+
+    }, [])
+       
+    
 
     const authInfo ={
         creatUser,
         loginUser,
-        loginWithGoogle
+        loginWithGoogle,
+        user,
     }
     return (
         <AuthContext.Provider value={authInfo}>

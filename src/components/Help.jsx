@@ -13,7 +13,7 @@ const Help = () => {
 
             <div className="mt-8 space-y-6">
                 {/* FAQ Item 1 */}
-                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105">
+                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105 duration-500">
                     <input type="checkbox" className="peer" />
                     <div className="collapse-title text-2xl font-semibold text-white">
                         How do I create a campaign?
@@ -26,7 +26,7 @@ const Help = () => {
                 </div>
 
                 {/* FAQ Item 2 */}
-                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105">
+                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105 duration-500">
                     <input type="checkbox" className="peer" />
                     <div className="collapse-title text-2xl font-semibold text-white">
                         Is my donation secure?
@@ -39,7 +39,7 @@ const Help = () => {
                 </div>
 
                 {/* FAQ Item 3 */}
-                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105">
+                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105 duration-500">
                     <input type="checkbox" className="peer" />
                     <div className="collapse-title text-2xl font-semibold text-white">
                         Can I donate anonymously?
@@ -52,7 +52,7 @@ const Help = () => {
                 </div>
 
                 {/* FAQ Item 4 */}
-                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105">
+                <div className="collapse collapse-plus border-2 border-transparent bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-400 rounded-lg shadow-xl transition-transform transform hover:scale-105 duration-500">
                     <input type="checkbox" className="peer" />
                     <div className="collapse-title text-2xl font-semibold text-white">
                         How do I withdraw funds?
