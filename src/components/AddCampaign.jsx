@@ -21,7 +21,7 @@ const AddCampaign = () => {
         console.log(newCampaign);
 
         //save new user info to the database
-        fetch('http://localhost:4000/allCampaigns', {
+        fetch('http://localhost:4000/allCampaings', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
