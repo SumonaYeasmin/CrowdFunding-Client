@@ -34,7 +34,8 @@ const router = createBrowserRouter([
             },
             {
                 path: '/myCampaign',
-                element:<MyCampaign/>
+                element:<MyCampaign/>,
+                loader: ()=>fetch('http://localhost:4000/allCampaings')
             },
             {
                 path: '/myDonations',

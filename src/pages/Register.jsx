@@ -30,10 +30,12 @@ const Register = () => {
 
     creatUser(email, password)
       .then(result => {
-        console.log(result.user);
+        // console.log(result.user);
+        toast.success("Registration Successful!");
       })
       .catch(error => {
-        console.log(error.message);
+        // console.log(error.message);
+        toast.error(error.message)
       })
   }
 
@@ -42,10 +44,12 @@ const Register = () => {
   const handleGoogleLogin = () => {
     loginWithGoogle()
       .then(result => {
-        console.log(result.user);
+        // console.log(result.user);
+        toast.success("Logged in with Google successfully!");
       })
       .catch(error => {
-        console.log(error.message);
+        // console.log(error.message);
+        toast.error(error.message)
       })
   }
 

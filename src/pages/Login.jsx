@@ -1,6 +1,8 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
+import { toast } from "react-toastify";
+import { Helmet } from "react-helmet-async";
 
 
 const Login = () => {
@@ -15,10 +17,12 @@ const Login = () => {
         console.log(email, password);
         loginUser(email, password)
             .then(result => {
-                console.log(result.user);
+                // console.log(result.user);
+                toast.success("Logged in with Google successfully!");
             })
             .catch(error => {
-                console.log(error.message);
+                // console.log(error.message);
+                toast.error(error.message)
             })
     }
 
@@ -27,15 +31,20 @@ const Login = () => {
     const handleGoogleLogin = () => {
         loginWithGoogle()
             .then(result => {
-                console.log(result.user);
+                // console.log(result.user);
+                toast.success("Login With Google Successful!");
             })
             .catch(error => {
-                console.log(error.message);
+                // console.log(error.message);
+                toast.error(error.message)
             })
     }
 
     return (
         <div className="flex flex-col justify-center my-8 shadow-lg rounded-lg p-8 max-w-md mx-auto">
+            <Helmet>
+                <title>Login | Crowd Funding</title>
+            </Helmet>
             <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
             <form onSubmit={handleLogin} class="space-y-4">
                 {/* Email Field */}

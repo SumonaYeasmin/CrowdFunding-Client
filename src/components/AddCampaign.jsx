@@ -1,9 +1,15 @@
 
 
 import React, { useContext } from "react";
+import { Helmet } from "react-helmet-async";
+import { toast } from "react-toastify";
+import { AuthContext } from "../providers/AuthProviders";
 
 
 const AddCampaign = () => {
+
+    const {user} = useContext(AuthContext);
+    // console.log(user);
 
 
     const handleSubmit = (e) => {
@@ -32,18 +38,23 @@ const AddCampaign = () => {
             .then(data => {
                 // console.log(data);
                 if (data.insertedId) {
-                    alert('User Created IN DB')
+                    toast.success('Campaign created successfully in the database!')
                 }
             })
             .catch(error => {
-                console.log(error);
+                // 
+                toast.error(`Failed to create campaign: ${error.message}`)
             })
-       
+
 
 
     }
     return (
         <div className="flex flex-col justify-center my-8 p-4 sm:p-6 md:p-8 lg:p-12 bg-white shadow-lg rounded-lg max-w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto">
+            <Helmet>
+                <title>AddCampaign | Crowd Funding</title>
+            </Helmet>
+
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 text-center text-gray-800">Add New Campaign</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Image/Thumbnail Field */}
@@ -83,43 +94,38 @@ const AddCampaign = () => {
                     <textarea id="description" name="description" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter campaign description" rows="4" ></textarea>
                 </div>
 
-                {/* Minimum Donation Field */}
-                <div>
+                {/* Minimum Donation Field  */}
+                
+                 <div>
                     <label htmlFor="donation" className="block text-gray-700 text-sm md:text-base">
                         Minimum Donation Amount
                     </label>
                     <input type="number" name="amount" id="donation" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter minimum donation amount" />
                 </div>
+                
+
 
                 {/* Deadline Field */}
                 <div>
-                    <label htmlFor="deadline" className="block text-gray-700 text-sm md:text-base">
-                        Deadline
-                    </label>
+                    <label htmlFor="deadline" className="block text-gray-700 text-sm md:text-base">Deadline </label>
                     <input type="date" name="deadline" id="deadline" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
 
                 {/* User Email Field (Read-Only) */}
                 <div>
-                    <label htmlFor="email" className="block text-gray-700 text-sm md:text-base">
-                        User Email
-                    </label>
-                    <input type="email" name="email" id="email" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none" value="user@example.com" readOnly />
+                    <label htmlFor="email" className="block text-gray-700 text-sm md:text-base"> User Email </label>
+                    <input type="email" name="email" id="email" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none" value={user?.email} readOnly />
                 </div>
 
                 {/* User Name Field (Read-Only) */}
                 <div>
-                    <label htmlFor="username" className="block text-gray-700 text-sm md:text-base">
-                        User Name
-                    </label>
-                    <input type="text" name="name" id="username" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none" value="John Doe" readOnly />
+                    <label htmlFor="username" className="block text-gray-700 text-sm md:text-base"> User Name </label>
+                    <input type="text" name="name" id="username" className="w-full px-3 py-2 md:px-4 md:py-3 border border-gray-300 rounded-lg bg-gray-100 focus:outline-none" value={user?.displayName} readOnly />
                 </div>
 
                 {/* Add Button */}
                 <button className="w-full bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 md:py-3 rounded-lg transition duration-300"
-                >
-                    Add Campaign
-                </button>
+                > Add Campaign </button>
             </form>
         </div>
     );
