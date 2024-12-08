@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const RunningCampaign = () => {
     const [campaigns, setCampaigns] = useState([]);
     useEffect(() => {
-        fetch('http://localhost:4000/runningCampaigns')
+        fetch('https://crowd-funding-server-pi.vercel.app/runningCampaigns')
             .then(res => res.json())
             .then(data => {
                 // console.log(data);

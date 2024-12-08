@@ -4,7 +4,7 @@ A crowdfunding platform that allows users to create campaigns, donate to existin
 
 ## Live Site
 
-Visit the live site here: [https://www.example.com](https://www.example.com) *(replace with your actual live site link)*.
+Visit the live site here: [https://crowd-funding-aef80.web.app/](https://crowd-funding-aef80.web.app/)
 
 ## Technologies Used
 

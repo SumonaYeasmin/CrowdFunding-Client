@@ -30,7 +30,7 @@ const router = createBrowserRouter([
             {
                 path: '/campaigns',
                 element: <AllCampaign/>,
-                loader: ()=>fetch('http://localhost:4000/allCampaings')
+                loader: ()=>fetch('https://crowd-funding-server-pi.vercel.app/allCampaings')
             },
             {
                 path: '/addCampaign',
@@ -39,12 +39,12 @@ const router = createBrowserRouter([
             {
                 path: '/myCampaign',
                 element: <PrivateRoute><MyCampaign/></PrivateRoute>,
-                loader: ()=>fetch('http://localhost:4000/allCampaings')
+                loader: ()=>fetch('https://crowd-funding-server-pi.vercel.app/allCampaings')
             },
             {
                 path: '/myDonations',
                 element: <PrivateRoute><MyDonation/></PrivateRoute>,
-                loader: ()=>fetch('http://localhost:4000/myDonations')
+                loader: ()=>fetch('https://crowd-funding-server-pi.vercel.app/myDonations')
             },
             {
                 path: '/user-login',
@@ -58,12 +58,12 @@ const router = createBrowserRouter([
             {
                 path: '/campaign/:id',
                 element:<PrivateRoute><CampaignDetails/></PrivateRoute>,
-                loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
+                loader: ({ params }) => fetch(`https://crowd-funding-server-pi.vercel.app/allCampaings/${params.id}`)
             },
             {
                 path: '/updateCampaign/:id',
                 element: <UpdateCampaign />,
-                loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
+                loader: ({ params }) => fetch(`https://crowd-funding-server-pi.vercel.app/allCampaings/${params.id}`)
             },
             // {
             //     path: '*',

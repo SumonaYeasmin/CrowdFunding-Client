@@ -21,7 +21,7 @@ const AddCampaign = () => {
         // console.log(newCampaign);
 
         // Save new user info to the database
-        fetch("http://localhost:4000/allCampaings", {
+        fetch("https://crowd-funding-server-pi.vercel.app/allCampaings", {
             method: "POST",
             headers: {
                 "content-type": "application/json",

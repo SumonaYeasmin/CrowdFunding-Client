@@ -26,7 +26,7 @@ const UpdateCampaign = () => {
         const newCampaign = { imgUrl, title, campaignType, description, amount, deadline, email, name };
 
 
-        fetch(`http://localhost:4000/allCampaings/${_id}`, {
+        fetch(`https://crowd-funding-server-pi.vercel.app/allCampaings/${_id}`, {
             method: "PATCH",
             headers: {
                 "Content-Type": "application/json"

@@ -9,7 +9,7 @@ const MyCampaign = () => {
     const [userCampaigns, setUserCampaigns] = useState([]);
 
     useEffect(() => {
-        fetch(`http://localhost:4000/allCampaings/email/${user?.email}`)
+        fetch(`https://crowd-funding-server-pi.vercel.app/allCampaings/email/${user?.email}`)
             .then((res) => res.json())
             .then((data) => {
                 setUserCampaigns(data);
@@ -28,7 +28,7 @@ const MyCampaign = () => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:4000/allCampaings/${id}`, {
+                fetch(`https://crowd-funding-server-pi.vercel.app/allCampaings/${id}`, {
                     method: "DELETE"
                 })
                     .then(res => res.json())

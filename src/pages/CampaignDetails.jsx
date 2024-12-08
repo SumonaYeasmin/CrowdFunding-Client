@@ -29,7 +29,7 @@ const CampaignDetails = () => {
             return toast.error("The donation deadline has passed. You can't donate to this campaign.");
         }
 
-        fetch('http://localhost:4000/myDonations', {
+        fetch('https://crowd-funding-server-pi.vercel.app/myDonations', {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
