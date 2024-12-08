@@ -22,7 +22,7 @@ const Slider = () => {
       >
         {/* Slide 1 */}
         <SwiperSlide>
-          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center">
+          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center brightness-75">
             <img
               src="https://i.ibb.co.com/WWxzxk0/crowdfunding-isometric-concept-with-money-donation-fundraising-symbols-vector-illustration-1284-7831.jpg"
               className="w-full h-full"
@@ -40,7 +40,7 @@ const Slider = () => {
 
         {/* Slide 2 */}
         <SwiperSlide>
-          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center">
+          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center brightness-75">
             <img
               src="https://i.ibb.co.com/31FsCRX/istockphoto-1219719980-612x612.jpg"
               className="w-full h-full"
@@ -58,7 +58,7 @@ const Slider = () => {
 
         {/* Slide 3 */}
         <SwiperSlide>
-          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center">
+          <div className="relative h-[300px] md:h-[450px] xl:h-[550px] flex items-center justify-center brightness-75">
             <img
               src="https://i.ibb.co.com/3FQQqwR/book-close-up-coffee-contemporary.jpg"
               className="w-full h-full"

@@ -52,6 +52,7 @@ const AuthProviders = ({children}) => {
         loginWithGoogle,
         user,
         userLogOut,
+        loading,
     }
     return (
         <AuthContext.Provider value={authInfo}>

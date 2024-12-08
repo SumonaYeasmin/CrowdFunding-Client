@@ -1,11 +1,45 @@
+import { useContext } from "react";
+import { Helmet } from "react-helmet-async";
 import { useLoaderData } from "react-router-dom";
+import { AuthContext } from "../providers/AuthProviders";
+import { toast } from "react-toastify";
 
 
 const CampaignDetails = () => {
     const campaign = useLoaderData();
+    const { user } = useContext(AuthContext);
+    // console.log(user);
+    const userName = user.displayName;
+    const userEmail = user.email;
+    const newDonate = {userName, userEmail};
+    // console.log(newDonate);
+
+    const handleDonate = () => {
+        // console.log('donate');
+        fetch('http://localhost:4000/myDonations', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newDonate)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if(data.insertedId){
+                    toast.success("Donation Successfully")
+                }
+                // console.log(data);
+            })
+            .catch(error => {
+                toast.error('Donations Failed!', error.message);
+            })
+    }
+
     return (
         <div className="max-w-4xl mx-auto my-10 px-4 md:px-6 lg:px-8">
-
+            <Helmet>
+                <title>Campaign Details| Crowd Funding</title>
+            </Helmet>
             <div className="p-4 md:p-6 lg:p-8 bg-white shadow-md rounded-lg">
                 <img
                     src={campaign.imgUrl}
@@ -32,7 +66,7 @@ const CampaignDetails = () => {
                     <strong>Created by:</strong> {campaign.name} ({campaign.email})
                 </p>
                 <div className="text-center">
-                    <button className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Donate</button>
+                    <button onClick={handleDonate} className="mt-4 px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition">Donate</button>
                 </div>
             </div>
         </div>

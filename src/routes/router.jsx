@@ -13,6 +13,7 @@ import Register from "../pages/Register";
 import NotFound from "../pages/NotFound";
 import CampaignDetails from "../pages/CampaignDetails";
 import UpdateCampaign from "../pages/UpdateCampaign";
+import PrivateRoute from "../pages/PrivateRoute";
 
 
 const router = createBrowserRouter([
@@ -32,16 +33,16 @@ const router = createBrowserRouter([
             },
             {
                 path: '/addCampaign',
-                element: <AddCampaign/>
+                element: <PrivateRoute><AddCampaign/></PrivateRoute>
             },
             {
                 path: '/myCampaign',
-                element:<MyCampaign/>,
+                element: <PrivateRoute><MyCampaign/></PrivateRoute>,
                 loader: ()=>fetch('http://localhost:4000/allCampaings')
             },
             {
                 path: '/myDonations',
-                element:<MyDonation/>
+                element: <PrivateRoute><MyDonation/></PrivateRoute>
             },
             {
                 path: '/user-login',
@@ -54,7 +55,7 @@ const router = createBrowserRouter([
            
             {
                 path: '/campaign/:id',
-                element:<CampaignDetails/>,
+                element:<PrivateRoute><CampaignDetails/></PrivateRoute>,
                 loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
             },
             {

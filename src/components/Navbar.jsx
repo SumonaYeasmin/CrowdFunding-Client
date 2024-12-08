@@ -6,35 +6,39 @@ import { toast } from "react-toastify";
 
 const Navbar = () => {
 
-    const { user,userLogOut } = useContext(AuthContext);
+    const { user, userLogOut } = useContext(AuthContext);
     // console.log(user);
     const handleLogOut = () => {
         userLogOut()
-          .then(() => {
-            toast.success("User Logout Successful.");
-          })
-          .catch(error => {
-            toast.error(error.code);
-          })
-      }
+            .then(() => {
+                toast.success("User Logout Successful.");
+            })
+            .catch(error => {
+                toast.error(error.code);
+            })
+    }
 
     const links = (
-        <div className="lg:flex gap-4 lg:gap-0 xl:gap-4 text-base md:text-lg">
+        <div className="lg:flex gap-4 lg:gap-0 xl:gap-4 text-base md:text-lg font-semibold">
             <li>
                 <NavLink to="/" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>Home</NavLink>
             </li>
             <li>
                 <NavLink to="/campaigns" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>All Campaign</NavLink>
             </li>
-            <li>
-                <NavLink to="/addCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>Add New Campaign</NavLink>
-            </li>
-            <li>
-                <NavLink to="/myCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Campaign</NavLink>
-            </li>
-            <li>
-                <NavLink to="/myDonations" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Donation</NavLink>
-            </li>
+            {
+                user && <>
+                    <li>
+                        <NavLink to="/addCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>Add New Campaign</NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/myCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Campaign</NavLink>
+                    </li>
+                    <li>
+                        <NavLink to="/myDonations" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Donation</NavLink>
+                    </li>
+                </>
+            }
         </div>
 
     );
@@ -43,7 +47,7 @@ const Navbar = () => {
             <div className="navbar container mx-auto px-4">
                 <div className="navbar-start">
                     <div className="dropdown">
-                        <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+                        <div tabIndex={0} role="button" className="pl-0 btn btn-ghost lg:hidden">
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 className="h-5 w-5"
@@ -63,7 +67,7 @@ const Navbar = () => {
                             {links}
                         </ul>
                     </div>
-                    <a className="btn btn-ghost text-xl">Crowd Funding</a>
+                    <a className="text-xl md:text-3xl font-semibold">Crowd Funding</a>
                 </div>
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1">

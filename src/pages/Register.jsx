@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
 import { FaEye, FaEyeSlash, } from "react-icons/fa";
 import { toast } from "react-toastify";
@@ -11,6 +11,7 @@ const Register = () => {
 
   const { creatUser, loginWithGoogle } = useContext(AuthContext);
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   const handleRegister = e => {
 
@@ -33,6 +34,7 @@ const Register = () => {
       .then(result => {
         // console.log(result.user);
         toast.success("Registration Successful!");
+        navigate('/');
       })
       .catch(error => {
         // console.log(error.message);
@@ -47,6 +49,7 @@ const Register = () => {
       .then(result => {
         // console.log(result.user);
         toast.success("Logged in with Google successfully!");
+        navigate('/');
       })
       .catch(error => {
         // console.log(error.message);

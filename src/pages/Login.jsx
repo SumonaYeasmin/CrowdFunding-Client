@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
 import { toast } from "react-toastify";
 import { Helmet } from "react-helmet-async";
@@ -7,7 +7,9 @@ import { Helmet } from "react-helmet-async";
 
 const Login = () => {
 
-    const { loginUser, loginWithGoogle } = useContext(AuthContext)
+    const { loginUser, loginWithGoogle } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
 
 
     const handleLogin = e => {
@@ -19,6 +21,7 @@ const Login = () => {
             .then(result => {
                 // console.log(result.user);
                 toast.success("Logged in with Google successfully!");
+                navigate(location?.state ? location.state : '/');
             })
             .catch(error => {
                 // console.log(error.message);
@@ -33,6 +36,7 @@ const Login = () => {
             .then(result => {
                 // console.log(result.user);
                 toast.success("Login With Google Successful!");
+                navigate(location?.state ? location.state : '/');
             })
             .catch(error => {
                 // console.log(error.message);

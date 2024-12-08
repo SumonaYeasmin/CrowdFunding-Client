@@ -27,7 +27,7 @@ const RunningCampaign = () => {
                                     {campaign.title}
                                 </h2>
                                 <p className="text-gray-600">
-                                    <strong>Amount:</strong> ${campaign.amount}
+                                    <strong>Amount:</strong> $ {campaign.amount}
                                 </p>
                                 <p className="text-gray-600">
                                     <strong>Campaign Type:</strong> {campaign.campaignType}
