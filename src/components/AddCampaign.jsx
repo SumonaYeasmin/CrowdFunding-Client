@@ -38,6 +38,8 @@ const AddCampaign = () => {
             .then(data => {
                 // console.log(data);
                 if (data.insertedId) {
+                    // toast.success('Campaign created successfully in the database!')
+                    console.log('adddeddddddd');
                     toast.success('Campaign created successfully in the database!')
                 }
             })

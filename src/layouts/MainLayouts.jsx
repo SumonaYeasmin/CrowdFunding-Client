@@ -8,7 +8,7 @@ const MainLayouts = () => {
     return (
         <div>
             <Navbar/>
-            <div className="container mx-auto min-h-[calc(100vh-370px)]">
+            <div className="container mx-auto min-h-[calc(100vh-445px)]">
                
                 <Outlet></Outlet>
             </div>

@@ -6,7 +6,7 @@ import { AuthContext } from "../providers/AuthProviders";
 const Navbar = () => {
 
     const { user } = useContext(AuthContext);
-    console.log(user);
+    // console.log(user);
 
     const links = (
         <div className="lg:flex gap-4 lg:gap-0 xl:gap-4">

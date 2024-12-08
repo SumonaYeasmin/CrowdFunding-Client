@@ -4,6 +4,7 @@ import './index.css'
 import { RouterProvider } from 'react-router-dom'
 import router from './routes/router'
 import AuthProviders from './providers/AuthProviders'
+import 'react-toastify/dist/ReactToastify.css';
 import { Slide, ToastContainer } from 'react-toastify'
 import { HelmetProvider } from 'react-helmet-async'
 
