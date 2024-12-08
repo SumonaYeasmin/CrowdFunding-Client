@@ -20,6 +20,7 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <MainLayouts></MainLayouts>,
+        errorElement: <NotFound />,
         children:[
             {
                 path: '/',
@@ -42,7 +43,8 @@ const router = createBrowserRouter([
             },
             {
                 path: '/myDonations',
-                element: <PrivateRoute><MyDonation/></PrivateRoute>
+                element: <PrivateRoute><MyDonation/></PrivateRoute>,
+                loader: ()=>fetch('http://localhost:4000/myDonations')
             },
             {
                 path: '/user-login',
@@ -63,10 +65,10 @@ const router = createBrowserRouter([
                 element: <UpdateCampaign />,
                 loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
             },
-            {
-                path: '*',
-                element:<NotFound/>
-            },
+            // {
+            //     path: '*',
+            //     element:<NotFound/>
+            // },
 
         ]
     },

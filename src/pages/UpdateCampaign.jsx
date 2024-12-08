@@ -9,7 +9,7 @@ const UpdateCampaign = () => {
 
     const { user } = useContext(AuthContext);
     const lodadedCampaign = useLoaderData();
-    console.log(lodadedCampaign);
+    // console.log(lodadedCampaign);
     const { _id, imgUrl, amount, deadline, campaignType, description, email, name, title } = lodadedCampaign;
 
     const handleUpdated = e => {

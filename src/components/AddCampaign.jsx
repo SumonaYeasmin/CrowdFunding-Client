@@ -18,7 +18,7 @@ const AddCampaign = () => {
         const name = e.target.name.value;
 
         const newCampaign = { imgUrl, title, campaignType, description, amount, deadline, email, name };
-        console.log(newCampaign);
+        // console.log(newCampaign);
 
         // Save new user info to the database
         fetch("http://localhost:4000/allCampaings", {

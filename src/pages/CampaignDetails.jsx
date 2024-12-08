@@ -7,15 +7,28 @@ import { toast } from "react-toastify";
 
 const CampaignDetails = () => {
     const campaign = useLoaderData();
-    const { user } = useContext(AuthContext);
-    // console.log(user);
-    const userName = user.displayName;
-    const userEmail = user.email;
-    const newDonate = {userName, userEmail};
+    const {user} = useContext(AuthContext);
+    // console.log(campaign);
+    const amount = campaign.amount;
+    const campaignType = campaign.campaignType;
+    const deadline = campaign.deadline;
+    const imgUrl = campaign.imgUrl;
+    const description = campaign.description;
+    const title = campaign.title;
+    const name = user.displayName;
+    const email = user.email;
+    const newDonate = { amount, campaignType, deadline, imgUrl, description, title, name, email }
     // console.log(newDonate);
 
+    const today = new Date();
+    const deadlineDate = new Date(deadline);
+
     const handleDonate = () => {
-        // console.log('donate');
+
+        if (today > deadlineDate) {
+            return toast.error("The donation deadline has passed. You can't donate to this campaign.");
+        }
+
         fetch('http://localhost:4000/myDonations', {
             method: "POST",
             headers: {
@@ -25,7 +38,7 @@ const CampaignDetails = () => {
         })
             .then(res => res.json())
             .then(data => {
-                if(data.insertedId){
+                if (data.insertedId) {
                     toast.success("Donation Successfully")
                 }
                 // console.log(data);
