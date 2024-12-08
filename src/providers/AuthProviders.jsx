@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "firebase/auth";
 import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase/firebase.config";
 
@@ -41,12 +41,17 @@ const AuthProviders = ({children}) => {
     }, [])
        
     
+    // Log Out User
+    const userLogOut = () => {
+        return signOut(auth)
+    }
 
     const authInfo ={
         creatUser,
         loginUser,
         loginWithGoogle,
         user,
+        userLogOut,
     }
     return (
         <AuthContext.Provider value={authInfo}>

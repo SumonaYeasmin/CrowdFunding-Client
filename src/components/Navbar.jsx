@@ -1,29 +1,39 @@
 import { useContext } from "react";
 import { NavLink } from "react-router-dom";
 import { AuthContext } from "../providers/AuthProviders";
+import { toast } from "react-toastify";
 
 
 const Navbar = () => {
 
-    const { user } = useContext(AuthContext);
+    const { user,userLogOut } = useContext(AuthContext);
     // console.log(user);
+    const handleLogOut = () => {
+        userLogOut()
+          .then(() => {
+            toast.success("User Logout Successful.");
+          })
+          .catch(error => {
+            toast.error(error.code);
+          })
+      }
 
     const links = (
-        <div className="lg:flex gap-4 lg:gap-0 xl:gap-4">
+        <div className="lg:flex gap-4 lg:gap-0 xl:gap-4 text-base md:text-lg">
             <li>
-                <NavLink to="/" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>Home</NavLink>
+                <NavLink to="/" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>Home</NavLink>
             </li>
             <li>
-                <NavLink to="/campaigns" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>All Campaign</NavLink>
+                <NavLink to="/campaigns" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>All Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/addCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>Add New Campaign</NavLink>
+                <NavLink to="/addCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>Add New Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/myCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Campaign</NavLink>
+                <NavLink to="/myCampaign" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Campaign</NavLink>
             </li>
             <li>
-                <NavLink to="/myDonations" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold' : ''}>My Donation</NavLink>
+                <NavLink to="/myDonations" className={({ isActive }) => isActive ? 'bg-gradient-to-r from-purple-400 to-indigo-400 font-semibold text-base md:text-lg' : ''}>My Donation</NavLink>
             </li>
         </div>
 
@@ -70,7 +80,7 @@ const Navbar = () => {
                                         {user?.displayName || 'Anonymous User'}
                                     </div>
                                 </div>
-                                <button className="btn">Log Out</button>
+                                <button onClick={handleLogOut} className="btn text-sm md:text-lg px-3 sm:px-4 py-2 bg-gradient-to-r from-purple-400 to-indigo-400 hover:from-purple-600 hover:to-indigo-600 rounded-lg hover:text-white transform transition duration-300 font-semibold">Log Out</button>
                             </div>
                             :
                             <>

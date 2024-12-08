@@ -12,6 +12,7 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import NotFound from "../pages/NotFound";
 import CampaignDetails from "../pages/CampaignDetails";
+import UpdateCampaign from "../pages/UpdateCampaign";
 
 
 const router = createBrowserRouter([
@@ -47,7 +48,7 @@ const router = createBrowserRouter([
                 element:<Login/>
             },
             {
-                path: '/register',
+                path: '/user-register',
                 element:<Register/>
             },
            
@@ -56,8 +57,11 @@ const router = createBrowserRouter([
                 element:<CampaignDetails/>,
                 loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
             },
-
-           
+            {
+                path: '/updateCampaign/:id',
+                element: <UpdateCampaign />,
+                loader: ({ params }) => fetch(`http://localhost:4000/allCampaings/${params.id}`)
+            },
             {
                 path: '*',
                 element:<NotFound/>

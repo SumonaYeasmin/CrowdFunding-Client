@@ -1,7 +1,7 @@
 const Help = () => {
     return (
         // FAQ Section
-        <div className=" mx-auto px-4 py-8">
+        <div className=" mx-auto px-4 py-8 my-8">
             <div className="text-center">
                 <h2 className="text-2xl md:text-4xl font-extrabold text-gray-900  mb-4">
                     Frequently Asked Questions

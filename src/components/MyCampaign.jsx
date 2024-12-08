@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
 import { AuthContext } from "../providers/AuthProviders";
+import { Link } from "react-router-dom";
 
 const MyCampaign = () => {
     const { user } = useContext(AuthContext);
@@ -87,9 +88,11 @@ const MyCampaign = () => {
                                 <td className="py-3 px-4 border-b">{campaign.deadline}</td>
                                 <td className="py-3 px-4 border-b">{campaign.amount}</td>
                                 <td className="py-3 px-4 border-b flex gap-2">
-                                    <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
-                                        Update
-                                    </button>
+                                    <Link to={`/updateCampaign/${campaign._id}`}>
+                                        <button className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                            Update
+                                        </button>
+                                    </Link>
                                     <button
                                         onClick={() => handleDelete(campaign._id)}
                                         className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"

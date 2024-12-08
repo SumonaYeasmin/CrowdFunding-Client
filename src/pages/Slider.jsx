@@ -31,7 +31,7 @@ const Slider = () => {
               <h2 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text  bg-gradient-to-r from-blue-500 via-purple-600 to-pink-700 drop-shadow-lg text-center">
                 Support a Personal Cause
               </h2>
-              <p className="text-xl font-semibold md:text-xl text-transparent bg-clip-text text-black mt-2 drop-shadow-lg text-center">
+              <p className="text-xl font-semibold md:text-xl  text-black mt-2 drop-shadow-lg text-center">
                 Help raise funds for personal issues and make a difference in someone's life.
               </p>
             </div>
@@ -49,7 +49,7 @@ const Slider = () => {
               <h2 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 via-green-400 to-blue-600 drop-shadow-lg text-center">
                 Kickstart Your Startup
               </h2>
-              <p className="text-xl font-semibold md:text-xl text-transparent bg-clip-text text-green-600 mt-2 drop-shadow-lg text-center">
+              <p className="text-xl font-semibold md:text-xl text-green-600 mt-2 drop-shadow-lg text-center">
                 Fund your innovative ideas and take your startup to the next level.
               </p>
             </div>
@@ -67,7 +67,7 @@ const Slider = () => {
               <h2 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-800 via-purple-600 to-blue-700 drop-shadow-lg text-center">
                 Creative Projects Awaiting Support
               </h2>
-              <p className="text-xl font-bold md:text-xl text-transparent bg-clip-text text-black mt-2 drop-shadow-lg text-center">
+              <p className="text-xl font-bold md:text-xl  text-black mt-2 drop-shadow-lg text-center">
                 Fund creative projects that inspire and impact communities.
               </p>
             </div>

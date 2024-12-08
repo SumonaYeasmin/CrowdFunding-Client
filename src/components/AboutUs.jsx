@@ -2,8 +2,8 @@
 
 const AboutUs = () => {
     return (
-        <div>
-            <div className="max-w-7xl mx-auto mb-8">
+        <div className="">
+            <div className="max-w-7xl mx-auto my-16 ">
                 <div className="text-center">
                     <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
                         About Us
